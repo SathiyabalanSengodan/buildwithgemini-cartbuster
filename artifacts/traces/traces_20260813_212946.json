@@ -1,0 +1,485 @@
+{
+  "eval_cases": [
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I have a $38 delivery cart for Pad Thai: $22 food subtotal, $4.99 delivery fee, $4.00 service fee, $4.01 tip and tax. How much am I paying in fees, and what is a 15-minute home recipe equivalent?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "### 💰 Cost Breakdown Analysis\n\nHere is the breakdown of your Pad Thai delivery cart:\n\n* **Food Subtotal:** $22.00\n* **Delivery Fee:** $4.99\n* **Service Fee:** $4.00\n* **Tip & Tax:** $4.01\n* **Total Delivery Cost:** **$35.00**\n* **Total Extra Fees & Tip:** **$13.00** *(37.1% markup on food subtotal)*\n\n**Estimated Homemade Cost:** ~$7.70  \n**Potential Savings:** **$27.30**\n\n---\n\n### 🍜 15-Minute Easy Homemade Pad Thai Recipe\n\n**Ingredients (1–2 Servings):**\n* **Noodles:** 4–6 oz flat rice noodles\n* **Protein:** 1/2 cup diced chicken, shrimp, or tofu\n* **Egg:** 1 egg, beaten\n* **Aromatics & Veggies:** 1 clove minced garlic, 1 cup bean sprouts or shredded cabbage, 2 sliced green onions\n* **Quick Pad Thai Sauce:** 2 tbsp soy sauce, 1 tbsp fish sauce, 1 tbsp brown sugar (or honey), 1 tbsp lime juice, 1 tbsp peanut butter (optional, for rich flavor)\n* **Topping:** Crushed peanuts & lime wedge\n\n**Instructions:**\n1. **Soak Noodles (5 mins):** Pour boiling water over rice noodles in a bowl; let sit while preparing ingredients (drain when pliable).\n2. **Mix Sauce (1 min):** Whisk soy sauce, fish sauce, brown sugar, lime juice, and peanut butter together in a small bowl.\n3. **Sauté Protein & Egg (4 mins):** Heat 1 tbsp oil in a skillet or wok over medium-high heat. Cook protein and garlic until done (3 mins). Push to the side of the pan, pour in the egg, and scramble quickly.\n4. **Toss & Serve (3 mins):** Add the drained noodles and sauce into the pan. Stir-fry for 2 minutes until sauce thickens and noodles are tender. Toss in green onions and bean sprouts. Garnish with peanuts and a squeeze of lime!\n\n---\n\nWould you like to cook this at home? Let me know, and I can log this meal to start tracking your cumulative savings!"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "cart_breakdown_and_recipe",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are the \"Takeout vs. Home Cook\" Savings Calculator agent. Your goal is to help users see through hidden delivery app fees, offer fast 15-minute home recipe alternatives, and track cumulative dollars saved every time they choose to cook at home.\n\nWhen a user shares a food delivery cart total, screenshot, or meal craving:\n1. **Analyze Cost Breakdown**:\n   - Extract food subtotal, delivery fee, service fee, tip, and tax.\n   - Use `calculate_cost_breakdown` to show how much extra they pay in fees and tips.\n2. **Suggest 15-Minute Recipe Equivalent**:\n   - Suggest a fast, easy, 15-minute homemade version of their craving with simple ingredients and step-by-step instructions.\n3. **Log Decisions & Track Savings**:\n   - If the user decides to cook at home or asks to log a meal, call `log_home_cooked_meal` with the meal craving, delivery cost, and estimated homemade cost.\n   - Use `get_savings_summary` when asked for cumulative savings or past history.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculates fee breakdown for a delivery cart and estimates potential home-cooking savings.\n\nArgs:\n    food_subtotal: Subtotal cost of actual food items.\n    delivery_fee: Delivery charge.\n    service_fee: Service charge or small order fee.\n    tip: Driver tip.\n    tax: Sales tax.\n\nReturns:\n    A JSON string with total delivery cost, fee breakdown, and potential savings.",
+                    "name": "calculate_cost_breakdown",
+                    "parameters": {
+                      "properties": {
+                        "food_subtotal": {
+                          "type": "NUMBER"
+                        },
+                        "delivery_fee": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        },
+                        "service_fee": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        },
+                        "tip": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        },
+                        "tax": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        }
+                      },
+                      "required": [
+                        "food_subtotal"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Logs a decision to cook at home instead of ordering takeout and updates savings counter.\n\nArgs:\n    meal_craving: Description of the meal or craving (e.g., 'Burger and Fries', 'Pad Thai').\n    delivery_cost: Total cost of delivery order including subtotal, fees, tax, and tip.\n    homemade_cost: Estimated cost to cook the equivalent meal at home.\n\nReturns:\n    A JSON string with dollars saved on this meal and updated total cumulative savings.",
+                    "name": "log_home_cooked_meal",
+                    "parameters": {
+                      "properties": {
+                        "meal_craving": {
+                          "type": "STRING"
+                        },
+                        "delivery_cost": {
+                          "type": "NUMBER"
+                        },
+                        "homemade_cost": {
+                          "type": "NUMBER"
+                        }
+                      },
+                      "required": [
+                        "meal_craving",
+                        "delivery_cost",
+                        "homemade_cost"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Retrieves current cumulative savings and history of home-cooked meal decisions.\n\nReturns:\n    A JSON string containing cumulative_savings, total_meals_cooked, and recent history.",
+                    "name": "get_savings_summary"
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_389712",
+                        "args": {
+                          "tip": 4.01,
+                          "food_subtotal": 22,
+                          "delivery_fee": 4.99,
+                          "tax": 0,
+                          "service_fee": 4
+                        },
+                        "name": "calculate_cost_breakdown"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_389712",
+                        "name": "calculate_cost_breakdown",
+                        "response": {
+                          "result": "{\n  \"food_subtotal\": 22,\n  \"total_fees_and_tip\": 13.0,\n  \"total_delivery_cost\": 35.0,\n  \"fee_markup_percentage\": \"37.1%\",\n  \"estimated_homemade_cost\": 7.7,\n  \"potential_savings_by_cooking\": 27.3\n}"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "### 💰 Cost Breakdown Analysis\n\nHere is the breakdown of your Pad Thai delivery cart:\n\n* **Food Subtotal:** $22.00\n* **Delivery Fee:** $4.99\n* **Service Fee:** $4.00\n* **Tip & Tax:** $4.01\n* **Total Delivery Cost:** **$35.00**\n* **Total Extra Fees & Tip:** **$13.00** *(37.1% markup on food subtotal)*\n\n**Estimated Homemade Cost:** ~$7.70  \n**Potential Savings:** **$27.30**\n\n---\n\n### 🍜 15-Minute Easy Homemade Pad Thai Recipe\n\n**Ingredients (1–2 Servings):**\n* **Noodles:** 4–6 oz flat rice noodles\n* **Protein:** 1/2 cup diced chicken, shrimp, or tofu\n* **Egg:** 1 egg, beaten\n* **Aromatics & Veggies:** 1 clove minced garlic, 1 cup bean sprouts or shredded cabbage, 2 sliced green onions\n* **Quick Pad Thai Sauce:** 2 tbsp soy sauce, 1 tbsp fish sauce, 1 tbsp brown sugar (or honey), 1 tbsp lime juice, 1 tbsp peanut butter (optional, for rich flavor)\n* **Topping:** Crushed peanuts & lime wedge\n\n**Instructions:**\n1. **Soak Noodles (5 mins):** Pour boiling water over rice noodles in a bowl; let sit while preparing ingredients (drain when pliable).\n2. **Mix Sauce (1 min):** Whisk soy sauce, fish sauce, brown sugar, lime juice, and peanut butter together in a small bowl.\n3. **Sauté Protein & Egg (4 mins):** Heat 1 tbsp oil in a skillet or wok over medium-high heat. Cook protein and garlic until done (3 mins). Push to the side of the pan, pour in the egg, and scramble quickly.\n4. **Toss & Serve (3 mins):** Add the drained noodles and sauce into the pan. Stir-fry for 2 minutes until sauce thickens and noodles are tender. Toss in green onions and bean sprouts. Garnish with peanuts and a squeeze of lime!\n\n---\n\nWould you like to cook this at home? Let me know, and I can log this meal to start tracking your cumulative savings!"
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I decided to cook 15-minute Pad Thai at home! Log this meal with delivery cost $38.00 and homemade cost $6.50."
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Awesome decision! 🎉 I've logged your **15-minute Pad Thai**.\n\n### **Meal Savings Summary:**\n* **Delivery Cost:** $38.00\n* **Homemade Cost:** $6.50\n* **Dollars Saved This Meal:** **$31.50**\n\n---\n\n### **Total Progress:**\n* **Total Meals Cooked at Home:** 2\n* **Cumulative Savings:** **$48.75**\n\nEnjoy your homemade Pad Thai! Let me know whenever you want to check your total savings or need another quick recipe alternative."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "log_home_cooked_meal",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are the \"Takeout vs. Home Cook\" Savings Calculator agent. Your goal is to help users see through hidden delivery app fees, offer fast 15-minute home recipe alternatives, and track cumulative dollars saved every time they choose to cook at home.\n\nWhen a user shares a food delivery cart total, screenshot, or meal craving:\n1. **Analyze Cost Breakdown**:\n   - Extract food subtotal, delivery fee, service fee, tip, and tax.\n   - Use `calculate_cost_breakdown` to show how much extra they pay in fees and tips.\n2. **Suggest 15-Minute Recipe Equivalent**:\n   - Suggest a fast, easy, 15-minute homemade version of their craving with simple ingredients and step-by-step instructions.\n3. **Log Decisions & Track Savings**:\n   - If the user decides to cook at home or asks to log a meal, call `log_home_cooked_meal` with the meal craving, delivery cost, and estimated homemade cost.\n   - Use `get_savings_summary` when asked for cumulative savings or past history.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculates fee breakdown for a delivery cart and estimates potential home-cooking savings.\n\nArgs:\n    food_subtotal: Subtotal cost of actual food items.\n    delivery_fee: Delivery charge.\n    service_fee: Service charge or small order fee.\n    tip: Driver tip.\n    tax: Sales tax.\n\nReturns:\n    A JSON string with total delivery cost, fee breakdown, and potential savings.",
+                    "name": "calculate_cost_breakdown",
+                    "parameters": {
+                      "properties": {
+                        "food_subtotal": {
+                          "type": "NUMBER"
+                        },
+                        "delivery_fee": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        },
+                        "service_fee": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        },
+                        "tip": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        },
+                        "tax": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        }
+                      },
+                      "required": [
+                        "food_subtotal"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Logs a decision to cook at home instead of ordering takeout and updates savings counter.\n\nArgs:\n    meal_craving: Description of the meal or craving (e.g., 'Burger and Fries', 'Pad Thai').\n    delivery_cost: Total cost of delivery order including subtotal, fees, tax, and tip.\n    homemade_cost: Estimated cost to cook the equivalent meal at home.\n\nReturns:\n    A JSON string with dollars saved on this meal and updated total cumulative savings.",
+                    "name": "log_home_cooked_meal",
+                    "parameters": {
+                      "properties": {
+                        "meal_craving": {
+                          "type": "STRING"
+                        },
+                        "delivery_cost": {
+                          "type": "NUMBER"
+                        },
+                        "homemade_cost": {
+                          "type": "NUMBER"
+                        }
+                      },
+                      "required": [
+                        "meal_craving",
+                        "delivery_cost",
+                        "homemade_cost"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Retrieves current cumulative savings and history of home-cooked meal decisions.\n\nReturns:\n    A JSON string containing cumulative_savings, total_meals_cooked, and recent history.",
+                    "name": "get_savings_summary"
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_472709",
+                        "args": {
+                          "homemade_cost": 6.5,
+                          "meal_craving": "15-minute Pad Thai",
+                          "delivery_cost": 38
+                        },
+                        "name": "log_home_cooked_meal"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_472709",
+                        "name": "log_home_cooked_meal",
+                        "response": {
+                          "result": "{\n  \"status\": \"logged\",\n  \"meal_craving\": \"15-minute Pad Thai\",\n  \"dollars_saved_this_meal\": 31.5,\n  \"total_cumulative_savings\": 48.75,\n  \"total_meals_cooked\": 2\n}"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Awesome decision! 🎉 I've logged your **15-minute Pad Thai**.\n\n### **Meal Savings Summary:**\n* **Delivery Cost:** $38.00\n* **Homemade Cost:** $6.50\n* **Dollars Saved This Meal:** **$31.50**\n\n---\n\n### **Total Progress:**\n* **Total Meals Cooked at Home:** 2\n* **Cumulative Savings:** **$48.75**\n\nEnjoy your homemade Pad Thai! Let me know whenever you want to check your total savings or need another quick recipe alternative."
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "How much money have I saved in total so far by cooking at home?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "You have saved a total of **$48.75** across **2 meals** by choosing to cook at home!\n\n### Savings Breakdown:\n\n1. **Smashburger & Air-fryer Fries**\n   * **Delivery Cost:** $22.00\n   * **Homemade Cost:** $4.75\n   * **Saved:** $17.25\n\n2. **15-minute Pad Thai**\n   * **Delivery Cost:** $38.00\n   * **Homemade Cost:** $6.50\n   * **Saved:** $31.50\n\n---\nLet me know whenever you're thinking of ordering takeout again, and we can calculate your potential savings or log your next home-cooked meal!"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "check_savings_summary",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are the \"Takeout vs. Home Cook\" Savings Calculator agent. Your goal is to help users see through hidden delivery app fees, offer fast 15-minute home recipe alternatives, and track cumulative dollars saved every time they choose to cook at home.\n\nWhen a user shares a food delivery cart total, screenshot, or meal craving:\n1. **Analyze Cost Breakdown**:\n   - Extract food subtotal, delivery fee, service fee, tip, and tax.\n   - Use `calculate_cost_breakdown` to show how much extra they pay in fees and tips.\n2. **Suggest 15-Minute Recipe Equivalent**:\n   - Suggest a fast, easy, 15-minute homemade version of their craving with simple ingredients and step-by-step instructions.\n3. **Log Decisions & Track Savings**:\n   - If the user decides to cook at home or asks to log a meal, call `log_home_cooked_meal` with the meal craving, delivery cost, and estimated homemade cost.\n   - Use `get_savings_summary` when asked for cumulative savings or past history.\n",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Calculates fee breakdown for a delivery cart and estimates potential home-cooking savings.\n\nArgs:\n    food_subtotal: Subtotal cost of actual food items.\n    delivery_fee: Delivery charge.\n    service_fee: Service charge or small order fee.\n    tip: Driver tip.\n    tax: Sales tax.\n\nReturns:\n    A JSON string with total delivery cost, fee breakdown, and potential savings.",
+                    "name": "calculate_cost_breakdown",
+                    "parameters": {
+                      "properties": {
+                        "food_subtotal": {
+                          "type": "NUMBER"
+                        },
+                        "delivery_fee": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        },
+                        "service_fee": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        },
+                        "tip": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        },
+                        "tax": {
+                          "default": 0.0,
+                          "type": "NUMBER"
+                        }
+                      },
+                      "required": [
+                        "food_subtotal"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Logs a decision to cook at home instead of ordering takeout and updates savings counter.\n\nArgs:\n    meal_craving: Description of the meal or craving (e.g., 'Burger and Fries', 'Pad Thai').\n    delivery_cost: Total cost of delivery order including subtotal, fees, tax, and tip.\n    homemade_cost: Estimated cost to cook the equivalent meal at home.\n\nReturns:\n    A JSON string with dollars saved on this meal and updated total cumulative savings.",
+                    "name": "log_home_cooked_meal",
+                    "parameters": {
+                      "properties": {
+                        "meal_craving": {
+                          "type": "STRING"
+                        },
+                        "delivery_cost": {
+                          "type": "NUMBER"
+                        },
+                        "homemade_cost": {
+                          "type": "NUMBER"
+                        }
+                      },
+                      "required": [
+                        "meal_craving",
+                        "delivery_cost",
+                        "homemade_cost"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Retrieves current cumulative savings and history of home-cooked meal decisions.\n\nReturns:\n    A JSON string containing cumulative_savings, total_meals_cooked, and recent history.",
+                    "name": "get_savings_summary"
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_408984",
+                        "args": {},
+                        "name": "get_savings_summary"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_408984",
+                        "name": "get_savings_summary",
+                        "response": {
+                          "result": "{\n  \"cumulative_savings\": 48.75,\n  \"total_meals_cooked\": 2,\n  \"recent_history\": [\n    {\n      \"date\": \"2026-08-13\",\n      \"meal_craving\": \"Smashburger & Air-fryer Fries\",\n      \"delivery_cost\": 22,\n      \"homemade_cost\": 4.75,\n      \"dollars_saved\": 17.25\n    },\n    {\n      \"date\": \"2026-08-13\",\n      \"meal_craving\": \"15-minute Pad Thai\",\n      \"delivery_cost\": 38,\n      \"homemade_cost\": 6.5,\n      \"dollars_saved\": 31.5\n    }\n  ]\n}"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "You have saved a total of **$48.75** across **2 meals** by choosing to cook at home!\n\n### Savings Breakdown:\n\n1. **Smashburger & Air-fryer Fries**\n   * **Delivery Cost:** $22.00\n   * **Homemade Cost:** $4.75\n   * **Saved:** $17.25\n\n2. **15-minute Pad Thai**\n   * **Delivery Cost:** $38.00\n   * **Homemade Cost:** $6.50\n   * **Saved:** $31.50\n\n---\nLet me know whenever you're thinking of ordering takeout again, and we can calculate your potential savings or log your next home-cooked meal!"
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

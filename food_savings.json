@@ -1,0 +1,19 @@
+{
+  "cumulative_savings": 48.75,
+  "history": [
+    {
+      "date": "2026-08-13",
+      "meal_craving": "Smashburger & Air-fryer Fries",
+      "delivery_cost": 22,
+      "homemade_cost": 4.75,
+      "dollars_saved": 17.25
+    },
+    {
+      "date": "2026-08-13",
+      "meal_craving": "15-minute Pad Thai",
+      "delivery_cost": 38,
+      "homemade_cost": 6.5,
+      "dollars_saved": 31.5
+    }
+  ]
+}

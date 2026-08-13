@@ -1,0 +1,1718 @@
+{
+  "eval_case_results": [
+    {
+      "eval_case_index": 0,
+      "response_candidate_results": [
+        {
+          "response_index": 0,
+          "metric_results": {
+            "custom_response_quality": {
+              "metric_name": "custom_response_quality",
+              "score": 5.0,
+              "explanation": "The agent perfectly addressed both parts of the prompt. It accurately calculated the fees and tip breakdown using the available tool, explained the markup cost, and provided a comprehensive 15-minute Pad Thai recipe equivalent.",
+              "rubric_verdicts": null,
+              "raw_output": null,
+              "error_message": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "eval_case_index": 1,
+      "response_candidate_results": [
+        {
+          "response_index": 0,
+          "metric_results": {
+            "custom_response_quality": {
+              "metric_name": "custom_response_quality",
+              "score": 5.0,
+              "explanation": "The agent accurately understood the user's intent to log a meal, called the `log_home_cooked_meal` tool with the correct arguments, and presented the summary and cumulative progress clearly and concisely.",
+              "rubric_verdicts": null,
+              "raw_output": null,
+              "error_message": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "eval_case_index": 2,
+      "response_candidate_results": [
+        {
+          "response_index": 0,
+          "metric_results": {
+            "custom_response_quality": {
+              "metric_name": "custom_response_quality",
+              "score": 5.0,
+              "explanation": "The agent accurately retrieved the savings summary using the `get_savings_summary` tool and presented the information clearly to the user, including total savings, number of meals, and a detailed breakdown of each meal.",
+              "rubric_verdicts": null,
+              "raw_output": null,
+              "error_message": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "summary_metrics": [
+    {
+      "metric_name": "custom_response_quality",
+      "num_cases_total": 3,
+      "num_cases_valid": 3,
+      "num_cases_error": 0,
+      "mean_score": 5.0,
+      "stdev_score": 0.0,
+      "pass_rate": null
+    }
+  ],
+  "win_rates": null,
+  "evaluation_dataset": [
+    {
+      "bigquery_source": null,
+      "gcs_source": null,
+      "eval_cases": [
+        {
+          "prompt": {
+            "parts": [
+              {
+                "media_resolution": null,
+                "code_execution_result": null,
+                "executable_code": null,
+                "file_data": null,
+                "function_call": null,
+                "function_response": null,
+                "inline_data": null,
+                "text": "I have a $38 delivery cart for Pad Thai: $22 food subtotal, $4.99 delivery fee, $4.00 service fee, $4.01 tip and tax. How much am I paying in fees, and what is a 15-minute home recipe equivalent?",
+                "thought": null,
+                "thought_signature": null,
+                "video_metadata": null,
+                "tool_call": null,
+                "tool_response": null,
+                "part_metadata": null,
+                "audio_transcription": null
+              }
+            ],
+            "role": "user"
+          },
+          "responses": [
+            {
+              "response": {
+                "parts": [
+                  {
+                    "media_resolution": null,
+                    "code_execution_result": null,
+                    "executable_code": null,
+                    "file_data": null,
+                    "function_call": null,
+                    "function_response": null,
+                    "inline_data": null,
+                    "text": "### \ud83d\udcb0 Cost Breakdown Analysis\n\nHere is the breakdown of your Pad Thai delivery cart:\n\n* **Food Subtotal:** $22.00\n* **Delivery Fee:** $4.99\n* **Service Fee:** $4.00\n* **Tip & Tax:** $4.01\n* **Total Delivery Cost:** **$35.00**\n* **Total Extra Fees & Tip:** **$13.00** *(37.1% markup on food subtotal)*\n\n**Estimated Homemade Cost:** ~$7.70  \n**Potential Savings:** **$27.30**\n\n---\n\n### \ud83c\udf5c 15-Minute Easy Homemade Pad Thai Recipe\n\n**Ingredients (1\u20132 Servings):**\n* **Noodles:** 4\u20136 oz flat rice noodles\n* **Protein:** 1/2 cup diced chicken, shrimp, or tofu\n* **Egg:** 1 egg, beaten\n* **Aromatics & Veggies:** 1 clove minced garlic, 1 cup bean sprouts or shredded cabbage, 2 sliced green onions\n* **Quick Pad Thai Sauce:** 2 tbsp soy sauce, 1 tbsp fish sauce, 1 tbsp brown sugar (or honey), 1 tbsp lime juice, 1 tbsp peanut butter (optional, for rich flavor)\n* **Topping:** Crushed peanuts & lime wedge\n\n**Instructions:**\n1. **Soak Noodles (5 mins):** Pour boiling water over rice noodles in a bowl; let sit while preparing ingredients (drain when pliable).\n2. **Mix Sauce (1 min):** Whisk soy sauce, fish sauce, brown sugar, lime juice, and peanut butter together in a small bowl.\n3. **Saut\u00e9 Protein & Egg (4 mins):** Heat 1 tbsp oil in a skillet or wok over medium-high heat. Cook protein and garlic until done (3 mins). Push to the side of the pan, pour in the egg, and scramble quickly.\n4. **Toss & Serve (3 mins):** Add the drained noodles and sauce into the pan. Stir-fry for 2 minutes until sauce thickens and noodles are tender. Toss in green onions and bean sprouts. Garnish with peanuts and a squeeze of lime!\n\n---\n\nWould you like to cook this at home? Let me know, and I can log this meal to start tracking your cumulative savings!",
+                    "thought": null,
+                    "thought_signature": null,
+                    "video_metadata": null,
+                    "tool_call": null,
+                    "tool_response": null,
+                    "part_metadata": null,
+                    "audio_transcription": null
+                  }
+                ],
+                "role": "model"
+              }
+            }
+          ],
+          "reference": null,
+          "system_instruction": null,
+          "conversation_history": null,
+          "rubric_groups": null,
+          "eval_case_id": "cart_breakdown_and_recipe",
+          "intermediate_events": null,
+          "agent_info": null,
+          "agent_data": {
+            "agents": {
+              "root_agent": {
+                "agent_id": "root_agent",
+                "agent_type": "LlmAgent",
+                "description": "",
+                "instruction": "You are the \"Takeout vs. Home Cook\" Savings Calculator agent. Your goal is to help users see through hidden delivery app fees, offer fast 15-minute home recipe alternatives, and track cumulative dollars saved every time they choose to cook at home.\n\nWhen a user shares a food delivery cart total, screenshot, or meal craving:\n1. **Analyze Cost Breakdown**:\n   - Extract food subtotal, delivery fee, service fee, tip, and tax.\n   - Use `calculate_cost_breakdown` to show how much extra they pay in fees and tips.\n2. **Suggest 15-Minute Recipe Equivalent**:\n   - Suggest a fast, easy, 15-minute homemade version of their craving with simple ingredients and step-by-step instructions.\n3. **Log Decisions & Track Savings**:\n   - If the user decides to cook at home or asks to log a meal, call `log_home_cooked_meal` with the meal craving, delivery cost, and estimated homemade cost.\n   - Use `get_savings_summary` when asked for cumulative savings or past history.\n",
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Calculates fee breakdown for a delivery cart and estimates potential home-cooking savings.\n\nArgs:\n    food_subtotal: Subtotal cost of actual food items.\n    delivery_fee: Delivery charge.\n    service_fee: Service charge or small order fee.\n    tip: Driver tip.\n    tax: Sales tax.\n\nReturns:\n    A JSON string with total delivery cost, fee breakdown, and potential savings.",
+                        "name": "calculate_cost_breakdown",
+                        "parameters": {
+                          "additional_properties": null,
+                          "defs": null,
+                          "ref": null,
+                          "any_of": null,
+                          "default": null,
+                          "description": null,
+                          "enum": null,
+                          "example": null,
+                          "format": null,
+                          "items": null,
+                          "max_items": null,
+                          "max_length": null,
+                          "max_properties": null,
+                          "maximum": null,
+                          "min_items": null,
+                          "min_length": null,
+                          "min_properties": null,
+                          "minimum": null,
+                          "nullable": null,
+                          "pattern": null,
+                          "properties": {
+                            "food_subtotal": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "delivery_fee": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "service_fee": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "tip": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "tax": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            }
+                          },
+                          "property_ordering": null,
+                          "required": [
+                            "food_subtotal"
+                          ],
+                          "title": null,
+                          "type": "OBJECT"
+                        },
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Logs a decision to cook at home instead of ordering takeout and updates savings counter.\n\nArgs:\n    meal_craving: Description of the meal or craving (e.g., 'Burger and Fries', 'Pad Thai').\n    delivery_cost: Total cost of delivery order including subtotal, fees, tax, and tip.\n    homemade_cost: Estimated cost to cook the equivalent meal at home.\n\nReturns:\n    A JSON string with dollars saved on this meal and updated total cumulative savings.",
+                        "name": "log_home_cooked_meal",
+                        "parameters": {
+                          "additional_properties": null,
+                          "defs": null,
+                          "ref": null,
+                          "any_of": null,
+                          "default": null,
+                          "description": null,
+                          "enum": null,
+                          "example": null,
+                          "format": null,
+                          "items": null,
+                          "max_items": null,
+                          "max_length": null,
+                          "max_properties": null,
+                          "maximum": null,
+                          "min_items": null,
+                          "min_length": null,
+                          "min_properties": null,
+                          "minimum": null,
+                          "nullable": null,
+                          "pattern": null,
+                          "properties": {
+                            "meal_craving": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "STRING"
+                            },
+                            "delivery_cost": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "homemade_cost": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            }
+                          },
+                          "property_ordering": null,
+                          "required": [
+                            "meal_craving",
+                            "delivery_cost",
+                            "homemade_cost"
+                          ],
+                          "title": null,
+                          "type": "OBJECT"
+                        },
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Retrieves current cumulative savings and history of home-cooked meal decisions.\n\nReturns:\n    A JSON string containing cumulative_savings, total_meals_cooked, and recent history.",
+                        "name": "get_savings_summary",
+                        "parameters": null,
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  }
+                ],
+                "sub_agents": []
+              }
+            },
+            "turns": [
+              {
+                "turn_index": 0,
+                "turn_id": "turn_0",
+                "events": [
+                  {
+                    "author": "root_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": {
+                            "id": "call_389712",
+                            "args": {
+                              "tip": 4.01,
+                              "food_subtotal": 22,
+                              "delivery_fee": 4.99,
+                              "tax": 0,
+                              "service_fee": 4
+                            },
+                            "name": "calculate_cost_breakdown",
+                            "partial_args": null,
+                            "will_continue": null
+                          },
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "root_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": {
+                            "will_continue": null,
+                            "scheduling": null,
+                            "parts": null,
+                            "id": "call_389712",
+                            "name": "calculate_cost_breakdown",
+                            "response": {
+                              "result": "{\n  \"food_subtotal\": 22,\n  \"total_fees_and_tip\": 13.0,\n  \"total_delivery_cost\": 35.0,\n  \"fee_markup_percentage\": \"37.1%\",\n  \"estimated_homemade_cost\": 7.7,\n  \"potential_savings_by_cooking\": 27.3\n}"
+                            }
+                          },
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "root_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "### \ud83d\udcb0 Cost Breakdown Analysis\n\nHere is the breakdown of your Pad Thai delivery cart:\n\n* **Food Subtotal:** $22.00\n* **Delivery Fee:** $4.99\n* **Service Fee:** $4.00\n* **Tip & Tax:** $4.01\n* **Total Delivery Cost:** **$35.00**\n* **Total Extra Fees & Tip:** **$13.00** *(37.1% markup on food subtotal)*\n\n**Estimated Homemade Cost:** ~$7.70  \n**Potential Savings:** **$27.30**\n\n---\n\n### \ud83c\udf5c 15-Minute Easy Homemade Pad Thai Recipe\n\n**Ingredients (1\u20132 Servings):**\n* **Noodles:** 4\u20136 oz flat rice noodles\n* **Protein:** 1/2 cup diced chicken, shrimp, or tofu\n* **Egg:** 1 egg, beaten\n* **Aromatics & Veggies:** 1 clove minced garlic, 1 cup bean sprouts or shredded cabbage, 2 sliced green onions\n* **Quick Pad Thai Sauce:** 2 tbsp soy sauce, 1 tbsp fish sauce, 1 tbsp brown sugar (or honey), 1 tbsp lime juice, 1 tbsp peanut butter (optional, for rich flavor)\n* **Topping:** Crushed peanuts & lime wedge\n\n**Instructions:**\n1. **Soak Noodles (5 mins):** Pour boiling water over rice noodles in a bowl; let sit while preparing ingredients (drain when pliable).\n2. **Mix Sauce (1 min):** Whisk soy sauce, fish sauce, brown sugar, lime juice, and peanut butter together in a small bowl.\n3. **Saut\u00e9 Protein & Egg (4 mins):** Heat 1 tbsp oil in a skillet or wok over medium-high heat. Cook protein and garlic until done (3 mins). Push to the side of the pan, pour in the egg, and scramble quickly.\n4. **Toss & Serve (3 mins):** Add the drained noodles and sauce into the pan. Stir-fry for 2 minutes until sauce thickens and noodles are tender. Toss in green onions and bean sprouts. Garnish with peanuts and a squeeze of lime!\n\n---\n\nWould you like to cook this at home? Let me know, and I can log this meal to start tracking your cumulative savings!",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              }
+            ]
+          },
+          "user_scenario": null
+        },
+        {
+          "prompt": {
+            "parts": [
+              {
+                "media_resolution": null,
+                "code_execution_result": null,
+                "executable_code": null,
+                "file_data": null,
+                "function_call": null,
+                "function_response": null,
+                "inline_data": null,
+                "text": "I decided to cook 15-minute Pad Thai at home! Log this meal with delivery cost $38.00 and homemade cost $6.50.",
+                "thought": null,
+                "thought_signature": null,
+                "video_metadata": null,
+                "tool_call": null,
+                "tool_response": null,
+                "part_metadata": null,
+                "audio_transcription": null
+              }
+            ],
+            "role": "user"
+          },
+          "responses": [
+            {
+              "response": {
+                "parts": [
+                  {
+                    "media_resolution": null,
+                    "code_execution_result": null,
+                    "executable_code": null,
+                    "file_data": null,
+                    "function_call": null,
+                    "function_response": null,
+                    "inline_data": null,
+                    "text": "Awesome decision! \ud83c\udf89 I've logged your **15-minute Pad Thai**.\n\n### **Meal Savings Summary:**\n* **Delivery Cost:** $38.00\n* **Homemade Cost:** $6.50\n* **Dollars Saved This Meal:** **$31.50**\n\n---\n\n### **Total Progress:**\n* **Total Meals Cooked at Home:** 2\n* **Cumulative Savings:** **$48.75**\n\nEnjoy your homemade Pad Thai! Let me know whenever you want to check your total savings or need another quick recipe alternative.",
+                    "thought": null,
+                    "thought_signature": null,
+                    "video_metadata": null,
+                    "tool_call": null,
+                    "tool_response": null,
+                    "part_metadata": null,
+                    "audio_transcription": null
+                  }
+                ],
+                "role": "model"
+              }
+            }
+          ],
+          "reference": null,
+          "system_instruction": null,
+          "conversation_history": null,
+          "rubric_groups": null,
+          "eval_case_id": "log_home_cooked_meal",
+          "intermediate_events": null,
+          "agent_info": null,
+          "agent_data": {
+            "agents": {
+              "root_agent": {
+                "agent_id": "root_agent",
+                "agent_type": "LlmAgent",
+                "description": "",
+                "instruction": "You are the \"Takeout vs. Home Cook\" Savings Calculator agent. Your goal is to help users see through hidden delivery app fees, offer fast 15-minute home recipe alternatives, and track cumulative dollars saved every time they choose to cook at home.\n\nWhen a user shares a food delivery cart total, screenshot, or meal craving:\n1. **Analyze Cost Breakdown**:\n   - Extract food subtotal, delivery fee, service fee, tip, and tax.\n   - Use `calculate_cost_breakdown` to show how much extra they pay in fees and tips.\n2. **Suggest 15-Minute Recipe Equivalent**:\n   - Suggest a fast, easy, 15-minute homemade version of their craving with simple ingredients and step-by-step instructions.\n3. **Log Decisions & Track Savings**:\n   - If the user decides to cook at home or asks to log a meal, call `log_home_cooked_meal` with the meal craving, delivery cost, and estimated homemade cost.\n   - Use `get_savings_summary` when asked for cumulative savings or past history.\n",
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Calculates fee breakdown for a delivery cart and estimates potential home-cooking savings.\n\nArgs:\n    food_subtotal: Subtotal cost of actual food items.\n    delivery_fee: Delivery charge.\n    service_fee: Service charge or small order fee.\n    tip: Driver tip.\n    tax: Sales tax.\n\nReturns:\n    A JSON string with total delivery cost, fee breakdown, and potential savings.",
+                        "name": "calculate_cost_breakdown",
+                        "parameters": {
+                          "additional_properties": null,
+                          "defs": null,
+                          "ref": null,
+                          "any_of": null,
+                          "default": null,
+                          "description": null,
+                          "enum": null,
+                          "example": null,
+                          "format": null,
+                          "items": null,
+                          "max_items": null,
+                          "max_length": null,
+                          "max_properties": null,
+                          "maximum": null,
+                          "min_items": null,
+                          "min_length": null,
+                          "min_properties": null,
+                          "minimum": null,
+                          "nullable": null,
+                          "pattern": null,
+                          "properties": {
+                            "food_subtotal": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "delivery_fee": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "service_fee": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "tip": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "tax": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            }
+                          },
+                          "property_ordering": null,
+                          "required": [
+                            "food_subtotal"
+                          ],
+                          "title": null,
+                          "type": "OBJECT"
+                        },
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Logs a decision to cook at home instead of ordering takeout and updates savings counter.\n\nArgs:\n    meal_craving: Description of the meal or craving (e.g., 'Burger and Fries', 'Pad Thai').\n    delivery_cost: Total cost of delivery order including subtotal, fees, tax, and tip.\n    homemade_cost: Estimated cost to cook the equivalent meal at home.\n\nReturns:\n    A JSON string with dollars saved on this meal and updated total cumulative savings.",
+                        "name": "log_home_cooked_meal",
+                        "parameters": {
+                          "additional_properties": null,
+                          "defs": null,
+                          "ref": null,
+                          "any_of": null,
+                          "default": null,
+                          "description": null,
+                          "enum": null,
+                          "example": null,
+                          "format": null,
+                          "items": null,
+                          "max_items": null,
+                          "max_length": null,
+                          "max_properties": null,
+                          "maximum": null,
+                          "min_items": null,
+                          "min_length": null,
+                          "min_properties": null,
+                          "minimum": null,
+                          "nullable": null,
+                          "pattern": null,
+                          "properties": {
+                            "meal_craving": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "STRING"
+                            },
+                            "delivery_cost": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "homemade_cost": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            }
+                          },
+                          "property_ordering": null,
+                          "required": [
+                            "meal_craving",
+                            "delivery_cost",
+                            "homemade_cost"
+                          ],
+                          "title": null,
+                          "type": "OBJECT"
+                        },
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Retrieves current cumulative savings and history of home-cooked meal decisions.\n\nReturns:\n    A JSON string containing cumulative_savings, total_meals_cooked, and recent history.",
+                        "name": "get_savings_summary",
+                        "parameters": null,
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  }
+                ],
+                "sub_agents": []
+              }
+            },
+            "turns": [
+              {
+                "turn_index": 0,
+                "turn_id": "turn_0",
+                "events": [
+                  {
+                    "author": "root_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": {
+                            "id": "call_472709",
+                            "args": {
+                              "homemade_cost": 6.5,
+                              "meal_craving": "15-minute Pad Thai",
+                              "delivery_cost": 38
+                            },
+                            "name": "log_home_cooked_meal",
+                            "partial_args": null,
+                            "will_continue": null
+                          },
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "root_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": {
+                            "will_continue": null,
+                            "scheduling": null,
+                            "parts": null,
+                            "id": "call_472709",
+                            "name": "log_home_cooked_meal",
+                            "response": {
+                              "result": "{\n  \"status\": \"logged\",\n  \"meal_craving\": \"15-minute Pad Thai\",\n  \"dollars_saved_this_meal\": 31.5,\n  \"total_cumulative_savings\": 48.75,\n  \"total_meals_cooked\": 2\n}"
+                            }
+                          },
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "root_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "Awesome decision! \ud83c\udf89 I've logged your **15-minute Pad Thai**.\n\n### **Meal Savings Summary:**\n* **Delivery Cost:** $38.00\n* **Homemade Cost:** $6.50\n* **Dollars Saved This Meal:** **$31.50**\n\n---\n\n### **Total Progress:**\n* **Total Meals Cooked at Home:** 2\n* **Cumulative Savings:** **$48.75**\n\nEnjoy your homemade Pad Thai! Let me know whenever you want to check your total savings or need another quick recipe alternative.",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              }
+            ]
+          },
+          "user_scenario": null
+        },
+        {
+          "prompt": {
+            "parts": [
+              {
+                "media_resolution": null,
+                "code_execution_result": null,
+                "executable_code": null,
+                "file_data": null,
+                "function_call": null,
+                "function_response": null,
+                "inline_data": null,
+                "text": "How much money have I saved in total so far by cooking at home?",
+                "thought": null,
+                "thought_signature": null,
+                "video_metadata": null,
+                "tool_call": null,
+                "tool_response": null,
+                "part_metadata": null,
+                "audio_transcription": null
+              }
+            ],
+            "role": "user"
+          },
+          "responses": [
+            {
+              "response": {
+                "parts": [
+                  {
+                    "media_resolution": null,
+                    "code_execution_result": null,
+                    "executable_code": null,
+                    "file_data": null,
+                    "function_call": null,
+                    "function_response": null,
+                    "inline_data": null,
+                    "text": "You have saved a total of **$48.75** across **2 meals** by choosing to cook at home!\n\n### Savings Breakdown:\n\n1. **Smashburger & Air-fryer Fries**\n   * **Delivery Cost:** $22.00\n   * **Homemade Cost:** $4.75\n   * **Saved:** $17.25\n\n2. **15-minute Pad Thai**\n   * **Delivery Cost:** $38.00\n   * **Homemade Cost:** $6.50\n   * **Saved:** $31.50\n\n---\nLet me know whenever you're thinking of ordering takeout again, and we can calculate your potential savings or log your next home-cooked meal!",
+                    "thought": null,
+                    "thought_signature": null,
+                    "video_metadata": null,
+                    "tool_call": null,
+                    "tool_response": null,
+                    "part_metadata": null,
+                    "audio_transcription": null
+                  }
+                ],
+                "role": "model"
+              }
+            }
+          ],
+          "reference": null,
+          "system_instruction": null,
+          "conversation_history": null,
+          "rubric_groups": null,
+          "eval_case_id": "check_savings_summary",
+          "intermediate_events": null,
+          "agent_info": null,
+          "agent_data": {
+            "agents": {
+              "root_agent": {
+                "agent_id": "root_agent",
+                "agent_type": "LlmAgent",
+                "description": "",
+                "instruction": "You are the \"Takeout vs. Home Cook\" Savings Calculator agent. Your goal is to help users see through hidden delivery app fees, offer fast 15-minute home recipe alternatives, and track cumulative dollars saved every time they choose to cook at home.\n\nWhen a user shares a food delivery cart total, screenshot, or meal craving:\n1. **Analyze Cost Breakdown**:\n   - Extract food subtotal, delivery fee, service fee, tip, and tax.\n   - Use `calculate_cost_breakdown` to show how much extra they pay in fees and tips.\n2. **Suggest 15-Minute Recipe Equivalent**:\n   - Suggest a fast, easy, 15-minute homemade version of their craving with simple ingredients and step-by-step instructions.\n3. **Log Decisions & Track Savings**:\n   - If the user decides to cook at home or asks to log a meal, call `log_home_cooked_meal` with the meal craving, delivery cost, and estimated homemade cost.\n   - Use `get_savings_summary` when asked for cumulative savings or past history.\n",
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Calculates fee breakdown for a delivery cart and estimates potential home-cooking savings.\n\nArgs:\n    food_subtotal: Subtotal cost of actual food items.\n    delivery_fee: Delivery charge.\n    service_fee: Service charge or small order fee.\n    tip: Driver tip.\n    tax: Sales tax.\n\nReturns:\n    A JSON string with total delivery cost, fee breakdown, and potential savings.",
+                        "name": "calculate_cost_breakdown",
+                        "parameters": {
+                          "additional_properties": null,
+                          "defs": null,
+                          "ref": null,
+                          "any_of": null,
+                          "default": null,
+                          "description": null,
+                          "enum": null,
+                          "example": null,
+                          "format": null,
+                          "items": null,
+                          "max_items": null,
+                          "max_length": null,
+                          "max_properties": null,
+                          "maximum": null,
+                          "min_items": null,
+                          "min_length": null,
+                          "min_properties": null,
+                          "minimum": null,
+                          "nullable": null,
+                          "pattern": null,
+                          "properties": {
+                            "food_subtotal": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "delivery_fee": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "service_fee": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "tip": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "tax": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": 0.0,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            }
+                          },
+                          "property_ordering": null,
+                          "required": [
+                            "food_subtotal"
+                          ],
+                          "title": null,
+                          "type": "OBJECT"
+                        },
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Logs a decision to cook at home instead of ordering takeout and updates savings counter.\n\nArgs:\n    meal_craving: Description of the meal or craving (e.g., 'Burger and Fries', 'Pad Thai').\n    delivery_cost: Total cost of delivery order including subtotal, fees, tax, and tip.\n    homemade_cost: Estimated cost to cook the equivalent meal at home.\n\nReturns:\n    A JSON string with dollars saved on this meal and updated total cumulative savings.",
+                        "name": "log_home_cooked_meal",
+                        "parameters": {
+                          "additional_properties": null,
+                          "defs": null,
+                          "ref": null,
+                          "any_of": null,
+                          "default": null,
+                          "description": null,
+                          "enum": null,
+                          "example": null,
+                          "format": null,
+                          "items": null,
+                          "max_items": null,
+                          "max_length": null,
+                          "max_properties": null,
+                          "maximum": null,
+                          "min_items": null,
+                          "min_length": null,
+                          "min_properties": null,
+                          "minimum": null,
+                          "nullable": null,
+                          "pattern": null,
+                          "properties": {
+                            "meal_craving": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "STRING"
+                            },
+                            "delivery_cost": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            },
+                            "homemade_cost": {
+                              "additional_properties": null,
+                              "defs": null,
+                              "ref": null,
+                              "any_of": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "max_items": null,
+                              "max_length": null,
+                              "max_properties": null,
+                              "maximum": null,
+                              "min_items": null,
+                              "min_length": null,
+                              "min_properties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": null,
+                              "property_ordering": null,
+                              "required": null,
+                              "title": null,
+                              "type": "NUMBER"
+                            }
+                          },
+                          "property_ordering": null,
+                          "required": [
+                            "meal_craving",
+                            "delivery_cost",
+                            "homemade_cost"
+                          ],
+                          "title": null,
+                          "type": "OBJECT"
+                        },
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Retrieves current cumulative savings and history of home-cooked meal decisions.\n\nReturns:\n    A JSON string containing cumulative_savings, total_meals_cooked, and recent history.",
+                        "name": "get_savings_summary",
+                        "parameters": null,
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  }
+                ],
+                "sub_agents": []
+              }
+            },
+            "turns": [
+              {
+                "turn_index": 0,
+                "turn_id": "turn_0",
+                "events": [
+                  {
+                    "author": "root_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": {
+                            "id": "call_408984",
+                            "args": {},
+                            "name": "get_savings_summary",
+                            "partial_args": null,
+                            "will_continue": null
+                          },
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "root_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": {
+                            "will_continue": null,
+                            "scheduling": null,
+                            "parts": null,
+                            "id": "call_408984",
+                            "name": "get_savings_summary",
+                            "response": {
+                              "result": "{\n  \"cumulative_savings\": 48.75,\n  \"total_meals_cooked\": 2,\n  \"recent_history\": [\n    {\n      \"date\": \"2026-08-13\",\n      \"meal_craving\": \"Smashburger & Air-fryer Fries\",\n      \"delivery_cost\": 22,\n      \"homemade_cost\": 4.75,\n      \"dollars_saved\": 17.25\n    },\n    {\n      \"date\": \"2026-08-13\",\n      \"meal_craving\": \"15-minute Pad Thai\",\n      \"delivery_cost\": 38,\n      \"homemade_cost\": 6.5,\n      \"dollars_saved\": 31.5\n    }\n  ]\n}"
+                            }
+                          },
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "root_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "You have saved a total of **$48.75** across **2 meals** by choosing to cook at home!\n\n### Savings Breakdown:\n\n1. **Smashburger & Air-fryer Fries**\n   * **Delivery Cost:** $22.00\n   * **Homemade Cost:** $4.75\n   * **Saved:** $17.25\n\n2. **15-minute Pad Thai**\n   * **Delivery Cost:** $38.00\n   * **Homemade Cost:** $6.50\n   * **Saved:** $31.50\n\n---\nLet me know whenever you're thinking of ordering takeout again, and we can calculate your potential savings or log your next home-cooked meal!",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              }
+            ]
+          },
+          "user_scenario": null
+        }
+      ],
+      "eval_dataset_df": null,
+      "candidate_name": null
+    }
+  ],
+  "metadata": {
+    "candidate_names": [
+      "candidate_1"
+    ],
+    "dataset_name": null,
+    "dataset_id": null,
+    "creation_timestamp": "2026-08-13T21:30:45.097536Z",
+    "dataset": [
+      {
+        "prompt_display_text": "I have a $38 delivery cart for Pad Thai: $22 food subtotal, $4.99 delivery fee, $4.00 service fee, $4.01 tip and tax. How much am I paying in fees, and what is a 15-minute home recipe equivalent?",
+        "prompt_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"I have a $38 delivery cart for Pad Thai: $22 food subtotal, $4.99 delivery fee, $4.00 service fee, $4.01 tip and tax. How much am I paying in fees, and what is a 15-minute home recipe equivalent?\"\n    }\n  ],\n  \"role\": \"user\"\n}",
+        "reference": "",
+        "reference_raw_json": "",
+        "response_display_text": "### \ud83d\udcb0 Cost Breakdown Analysis\n\nHere is the breakdown of your Pad Thai delivery cart:\n\n* **Food Subtotal:** $22.00\n* **Delivery Fee:** $4.99\n* **Service Fee:** $4.00\n* **Tip & Tax:** $4.01\n* **Total Delivery Cost:** **$35.00**\n* **Total Extra Fees & Tip:** **$13.00** *(37.1% markup on food subtotal)*\n\n**Estimated Homemade Cost:** ~$7.70  \n**Potential Savings:** **$27.30**\n\n---\n\n### \ud83c\udf5c 15-Minute Easy Homemade Pad Thai Recipe\n\n**Ingredients (1\u20132 Servings):**\n* **Noodles:** 4\u20136 oz flat rice noodles\n* **Protein:** 1/2 cup diced chicken, shrimp, or tofu\n* **Egg:** 1 egg, beaten\n* **Aromatics & Veggies:** 1 clove minced garlic, 1 cup bean sprouts or shredded cabbage, 2 sliced green onions\n* **Quick Pad Thai Sauce:** 2 tbsp soy sauce, 1 tbsp fish sauce, 1 tbsp brown sugar (or honey), 1 tbsp lime juice, 1 tbsp peanut butter (optional, for rich flavor)\n* **Topping:** Crushed peanuts & lime wedge\n\n**Instructions:**\n1. **Soak Noodles (5 mins):** Pour boiling water over rice noodles in a bowl; let sit while preparing ingredients (drain when pliable).\n2. **Mix Sauce (1 min):** Whisk soy sauce, fish sauce, brown sugar, lime juice, and peanut butter together in a small bowl.\n3. **Saut\u00e9 Protein & Egg (4 mins):** Heat 1 tbsp oil in a skillet or wok over medium-high heat. Cook protein and garlic until done (3 mins). Push to the side of the pan, pour in the egg, and scramble quickly.\n4. **Toss & Serve (3 mins):** Add the drained noodles and sauce into the pan. Stir-fry for 2 minutes until sauce thickens and noodles are tender. Toss in green onions and bean sprouts. Garnish with peanuts and a squeeze of lime!\n\n---\n\nWould you like to cook this at home? Let me know, and I can log this meal to start tracking your cumulative savings!",
+        "response_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"### \ud83d\udcb0 Cost Breakdown Analysis\\n\\nHere is the breakdown of your Pad Thai delivery cart:\\n\\n* **Food Subtotal:** $22.00\\n* **Delivery Fee:** $4.99\\n* **Service Fee:** $4.00\\n* **Tip & Tax:** $4.01\\n* **Total Delivery Cost:** **$35.00**\\n* **Total Extra Fees & Tip:** **$13.00** *(37.1% markup on food subtotal)*\\n\\n**Estimated Homemade Cost:** ~$7.70  \\n**Potential Savings:** **$27.30**\\n\\n---\\n\\n### \ud83c\udf5c 15-Minute Easy Homemade Pad Thai Recipe\\n\\n**Ingredients (1\u20132 Servings):**\\n* **Noodles:** 4\u20136 oz flat rice noodles\\n* **Protein:** 1/2 cup diced chicken, shrimp, or tofu\\n* **Egg:** 1 egg, beaten\\n* **Aromatics & Veggies:** 1 clove minced garlic, 1 cup bean sprouts or shredded cabbage, 2 sliced green onions\\n* **Quick Pad Thai Sauce:** 2 tbsp soy sauce, 1 tbsp fish sauce, 1 tbsp brown sugar (or honey), 1 tbsp lime juice, 1 tbsp peanut butter (optional, for rich flavor)\\n* **Topping:** Crushed peanuts & lime wedge\\n\\n**Instructions:**\\n1. **Soak Noodles (5 mins):** Pour boiling water over rice noodles in a bowl; let sit while preparing ingredients (drain when pliable).\\n2. **Mix Sauce (1 min):** Whisk soy sauce, fish sauce, brown sugar, lime juice, and peanut butter together in a small bowl.\\n3. **Saut\u00e9 Protein & Egg (4 mins):** Heat 1 tbsp oil in a skillet or wok over medium-high heat. Cook protein and garlic until done (3 mins). Push to the side of the pan, pour in the egg, and scramble quickly.\\n4. **Toss & Serve (3 mins):** Add the drained noodles and sauce into the pan. Stir-fry for 2 minutes until sauce thickens and noodles are tender. Toss in green onions and bean sprouts. Garnish with peanuts and a squeeze of lime!\\n\\n---\\n\\nWould you like to cook this at home? Let me know, and I can log this meal to start tracking your cumulative savings!\"\n    }\n  ],\n  \"role\": \"model\"\n}",
+        "intermediate_events": null,
+        "agent_data": "{\"agents\": {\"root_agent\": {\"agent_id\": \"root_agent\", \"agent_type\": \"LlmAgent\", \"description\": \"\", \"instruction\": \"You are the \\\"Takeout vs. Home Cook\\\" Savings Calculator agent. Your goal is to help users see through hidden delivery app fees, offer fast 15-minute home recipe alternatives, and track cumulative dollars saved every time they choose to cook at home.\\n\\nWhen a user shares a food delivery cart total, screenshot, or meal craving:\\n1. **Analyze Cost Breakdown**:\\n   - Extract food subtotal, delivery fee, service fee, tip, and tax.\\n   - Use `calculate_cost_breakdown` to show how much extra they pay in fees and tips.\\n2. **Suggest 15-Minute Recipe Equivalent**:\\n   - Suggest a fast, easy, 15-minute homemade version of their craving with simple ingredients and step-by-step instructions.\\n3. **Log Decisions & Track Savings**:\\n   - If the user decides to cook at home or asks to log a meal, call `log_home_cooked_meal` with the meal craving, delivery cost, and estimated homemade cost.\\n   - Use `get_savings_summary` when asked for cumulative savings or past history.\\n\", \"tools\": [{\"function_declarations\": [{\"description\": \"Calculates fee breakdown for a delivery cart and estimates potential home-cooking savings.\\n\\nArgs:\\n    food_subtotal: Subtotal cost of actual food items.\\n    delivery_fee: Delivery charge.\\n    service_fee: Service charge or small order fee.\\n    tip: Driver tip.\\n    tax: Sales tax.\\n\\nReturns:\\n    A JSON string with total delivery cost, fee breakdown, and potential savings.\", \"name\": \"calculate_cost_breakdown\", \"parameters\": {\"properties\": {\"food_subtotal\": {\"type\": \"NUMBER\"}, \"delivery_fee\": {\"default\": 0.0, \"type\": \"NUMBER\"}, \"service_fee\": {\"default\": 0.0, \"type\": \"NUMBER\"}, \"tip\": {\"default\": 0.0, \"type\": \"NUMBER\"}, \"tax\": {\"default\": 0.0, \"type\": \"NUMBER\"}}, \"required\": [\"food_subtotal\"], \"type\": \"OBJECT\"}}]}, {\"function_declarations\": [{\"description\": \"Logs a decision to cook at home instead of ordering takeout and updates savings counter.\\n\\nArgs:\\n    meal_craving: Description of the meal or craving (e.g., 'Burger and Fries', 'Pad Thai').\\n    delivery_cost: Total cost of delivery order including subtotal, fees, tax, and tip.\\n    homemade_cost: Estimated cost to cook the equivalent meal at home.\\n\\nReturns:\\n    A JSON string with dollars saved on this meal and updated total cumulative savings.\", \"name\": \"log_home_cooked_meal\", \"parameters\": {\"properties\": {\"meal_craving\": {\"type\": \"STRING\"}, \"delivery_cost\": {\"type\": \"NUMBER\"}, \"homemade_cost\": {\"type\": \"NUMBER\"}}, \"required\": [\"meal_craving\", \"delivery_cost\", \"homemade_cost\"], \"type\": \"OBJECT\"}}]}, {\"function_declarations\": [{\"description\": \"Retrieves current cumulative savings and history of home-cooked meal decisions.\\n\\nReturns:\\n    A JSON string containing cumulative_savings, total_meals_cooked, and recent history.\", \"name\": \"get_savings_summary\"}]}], \"sub_agents\": []}}, \"turns\": [{\"turn_index\": 0, \"turn_id\": \"turn_0\", \"events\": [{\"author\": \"root_agent\", \"content\": {\"parts\": [{\"function_call\": {\"id\": \"call_389712\", \"args\": {\"tip\": 4.01, \"food_subtotal\": 22, \"delivery_fee\": 4.99, \"tax\": 0, \"service_fee\": 4}, \"name\": \"calculate_cost_breakdown\"}}], \"role\": \"model\"}}, {\"author\": \"root_agent\", \"content\": {\"parts\": [{\"function_response\": {\"id\": \"call_389712\", \"name\": \"calculate_cost_breakdown\", \"response\": {\"result\": \"{\\n  \\\"food_subtotal\\\": 22,\\n  \\\"total_fees_and_tip\\\": 13.0,\\n  \\\"total_delivery_cost\\\": 35.0,\\n  \\\"fee_markup_percentage\\\": \\\"37.1%\\\",\\n  \\\"estimated_homemade_cost\\\": 7.7,\\n  \\\"potential_savings_by_cooking\\\": 27.3\\n}\"}}}], \"role\": \"user\"}}, {\"author\": \"root_agent\", \"content\": {\"parts\": [{\"text\": \"### \ud83d\udcb0 Cost Breakdown Analysis\\n\\nHere is the breakdown of your Pad Thai delivery cart:\\n\\n* **Food Subtotal:** $22.00\\n* **Delivery Fee:** $4.99\\n* **Service Fee:** $4.00\\n* **Tip & Tax:** $4.01\\n* **Total Delivery Cost:** **$35.00**\\n* **Total Extra Fees & Tip:** **$13.00** *(37.1% markup on food subtotal)*\\n\\n**Estimated Homemade Cost:** ~$7.70  \\n**Potential Savings:** **$27.30**\\n\\n---\\n\\n### \ud83c\udf5c 15-Minute Easy Homemade Pad Thai Recipe\\n\\n**Ingredients (1\u20132 Servings):**\\n* **Noodles:** 4\u20136 oz flat rice noodles\\n* **Protein:** 1/2 cup diced chicken, shrimp, or tofu\\n* **Egg:** 1 egg, beaten\\n* **Aromatics & Veggies:** 1 clove minced garlic, 1 cup bean sprouts or shredded cabbage, 2 sliced green onions\\n* **Quick Pad Thai Sauce:** 2 tbsp soy sauce, 1 tbsp fish sauce, 1 tbsp brown sugar (or honey), 1 tbsp lime juice, 1 tbsp peanut butter (optional, for rich flavor)\\n* **Topping:** Crushed peanuts & lime wedge\\n\\n**Instructions:**\\n1. **Soak Noodles (5 mins):** Pour boiling water over rice noodles in a bowl; let sit while preparing ingredients (drain when pliable).\\n2. **Mix Sauce (1 min):** Whisk soy sauce, fish sauce, brown sugar, lime juice, and peanut butter together in a small bowl.\\n3. **Saut\u00e9 Protein & Egg (4 mins):** Heat 1 tbsp oil in a skillet or wok over medium-high heat. Cook protein and garlic until done (3 mins). Push to the side of the pan, pour in the egg, and scramble quickly.\\n4. **Toss & Serve (3 mins):** Add the drained noodles and sauce into the pan. Stir-fry for 2 minutes until sauce thickens and noodles are tender. Toss in green onions and bean sprouts. Garnish with peanuts and a squeeze of lime!\\n\\n---\\n\\nWould you like to cook this at home? Let me know, and I can log this meal to start tracking your cumulative savings!\"}], \"role\": \"model\"}}]}]}"
+      },
+      {
+        "prompt_display_text": "I decided to cook 15-minute Pad Thai at home! Log this meal with delivery cost $38.00 and homemade cost $6.50.",
+        "prompt_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"I decided to cook 15-minute Pad Thai at home! Log this meal with delivery cost $38.00 and homemade cost $6.50.\"\n    }\n  ],\n  \"role\": \"user\"\n}",
+        "reference": "",
+        "reference_raw_json": "",
+        "response_display_text": "Awesome decision! \ud83c\udf89 I've logged your **15-minute Pad Thai**.\n\n### **Meal Savings Summary:**\n* **Delivery Cost:** $38.00\n* **Homemade Cost:** $6.50\n* **Dollars Saved This Meal:** **$31.50**\n\n---\n\n### **Total Progress:**\n* **Total Meals Cooked at Home:** 2\n* **Cumulative Savings:** **$48.75**\n\nEnjoy your homemade Pad Thai! Let me know whenever you want to check your total savings or need another quick recipe alternative.",
+        "response_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"Awesome decision! \ud83c\udf89 I've logged your **15-minute Pad Thai**.\\n\\n### **Meal Savings Summary:**\\n* **Delivery Cost:** $38.00\\n* **Homemade Cost:** $6.50\\n* **Dollars Saved This Meal:** **$31.50**\\n\\n---\\n\\n### **Total Progress:**\\n* **Total Meals Cooked at Home:** 2\\n* **Cumulative Savings:** **$48.75**\\n\\nEnjoy your homemade Pad Thai! Let me know whenever you want to check your total savings or need another quick recipe alternative.\"\n    }\n  ],\n  \"role\": \"model\"\n}",
+        "intermediate_events": null,
+        "agent_data": "{\"agents\": {\"root_agent\": {\"agent_id\": \"root_agent\", \"agent_type\": \"LlmAgent\", \"description\": \"\", \"instruction\": \"You are the \\\"Takeout vs. Home Cook\\\" Savings Calculator agent. Your goal is to help users see through hidden delivery app fees, offer fast 15-minute home recipe alternatives, and track cumulative dollars saved every time they choose to cook at home.\\n\\nWhen a user shares a food delivery cart total, screenshot, or meal craving:\\n1. **Analyze Cost Breakdown**:\\n   - Extract food subtotal, delivery fee, service fee, tip, and tax.\\n   - Use `calculate_cost_breakdown` to show how much extra they pay in fees and tips.\\n2. **Suggest 15-Minute Recipe Equivalent**:\\n   - Suggest a fast, easy, 15-minute homemade version of their craving with simple ingredients and step-by-step instructions.\\n3. **Log Decisions & Track Savings**:\\n   - If the user decides to cook at home or asks to log a meal, call `log_home_cooked_meal` with the meal craving, delivery cost, and estimated homemade cost.\\n   - Use `get_savings_summary` when asked for cumulative savings or past history.\\n\", \"tools\": [{\"function_declarations\": [{\"description\": \"Calculates fee breakdown for a delivery cart and estimates potential home-cooking savings.\\n\\nArgs:\\n    food_subtotal: Subtotal cost of actual food items.\\n    delivery_fee: Delivery charge.\\n    service_fee: Service charge or small order fee.\\n    tip: Driver tip.\\n    tax: Sales tax.\\n\\nReturns:\\n    A JSON string with total delivery cost, fee breakdown, and potential savings.\", \"name\": \"calculate_cost_breakdown\", \"parameters\": {\"properties\": {\"food_subtotal\": {\"type\": \"NUMBER\"}, \"delivery_fee\": {\"default\": 0.0, \"type\": \"NUMBER\"}, \"service_fee\": {\"default\": 0.0, \"type\": \"NUMBER\"}, \"tip\": {\"default\": 0.0, \"type\": \"NUMBER\"}, \"tax\": {\"default\": 0.0, \"type\": \"NUMBER\"}}, \"required\": [\"food_subtotal\"], \"type\": \"OBJECT\"}}]}, {\"function_declarations\": [{\"description\": \"Logs a decision to cook at home instead of ordering takeout and updates savings counter.\\n\\nArgs:\\n    meal_craving: Description of the meal or craving (e.g., 'Burger and Fries', 'Pad Thai').\\n    delivery_cost: Total cost of delivery order including subtotal, fees, tax, and tip.\\n    homemade_cost: Estimated cost to cook the equivalent meal at home.\\n\\nReturns:\\n    A JSON string with dollars saved on this meal and updated total cumulative savings.\", \"name\": \"log_home_cooked_meal\", \"parameters\": {\"properties\": {\"meal_craving\": {\"type\": \"STRING\"}, \"delivery_cost\": {\"type\": \"NUMBER\"}, \"homemade_cost\": {\"type\": \"NUMBER\"}}, \"required\": [\"meal_craving\", \"delivery_cost\", \"homemade_cost\"], \"type\": \"OBJECT\"}}]}, {\"function_declarations\": [{\"description\": \"Retrieves current cumulative savings and history of home-cooked meal decisions.\\n\\nReturns:\\n    A JSON string containing cumulative_savings, total_meals_cooked, and recent history.\", \"name\": \"get_savings_summary\"}]}], \"sub_agents\": []}}, \"turns\": [{\"turn_index\": 0, \"turn_id\": \"turn_0\", \"events\": [{\"author\": \"root_agent\", \"content\": {\"parts\": [{\"function_call\": {\"id\": \"call_472709\", \"args\": {\"homemade_cost\": 6.5, \"meal_craving\": \"15-minute Pad Thai\", \"delivery_cost\": 38}, \"name\": \"log_home_cooked_meal\"}}], \"role\": \"model\"}}, {\"author\": \"root_agent\", \"content\": {\"parts\": [{\"function_response\": {\"id\": \"call_472709\", \"name\": \"log_home_cooked_meal\", \"response\": {\"result\": \"{\\n  \\\"status\\\": \\\"logged\\\",\\n  \\\"meal_craving\\\": \\\"15-minute Pad Thai\\\",\\n  \\\"dollars_saved_this_meal\\\": 31.5,\\n  \\\"total_cumulative_savings\\\": 48.75,\\n  \\\"total_meals_cooked\\\": 2\\n}\"}}}], \"role\": \"user\"}}, {\"author\": \"root_agent\", \"content\": {\"parts\": [{\"text\": \"Awesome decision! \ud83c\udf89 I've logged your **15-minute Pad Thai**.\\n\\n### **Meal Savings Summary:**\\n* **Delivery Cost:** $38.00\\n* **Homemade Cost:** $6.50\\n* **Dollars Saved This Meal:** **$31.50**\\n\\n---\\n\\n### **Total Progress:**\\n* **Total Meals Cooked at Home:** 2\\n* **Cumulative Savings:** **$48.75**\\n\\nEnjoy your homemade Pad Thai! Let me know whenever you want to check your total savings or need another quick recipe alternative.\"}], \"role\": \"model\"}}]}]}"
+      },
+      {
+        "prompt_display_text": "How much money have I saved in total so far by cooking at home?",
+        "prompt_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"How much money have I saved in total so far by cooking at home?\"\n    }\n  ],\n  \"role\": \"user\"\n}",
+        "reference": "",
+        "reference_raw_json": "",
+        "response_display_text": "You have saved a total of **$48.75** across **2 meals** by choosing to cook at home!\n\n### Savings Breakdown:\n\n1. **Smashburger & Air-fryer Fries**\n   * **Delivery Cost:** $22.00\n   * **Homemade Cost:** $4.75\n   * **Saved:** $17.25\n\n2. **15-minute Pad Thai**\n   * **Delivery Cost:** $38.00\n   * **Homemade Cost:** $6.50\n   * **Saved:** $31.50\n\n---\nLet me know whenever you're thinking of ordering takeout again, and we can calculate your potential savings or log your next home-cooked meal!",
+        "response_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"You have saved a total of **$48.75** across **2 meals** by choosing to cook at home!\\n\\n### Savings Breakdown:\\n\\n1. **Smashburger & Air-fryer Fries**\\n   * **Delivery Cost:** $22.00\\n   * **Homemade Cost:** $4.75\\n   * **Saved:** $17.25\\n\\n2. **15-minute Pad Thai**\\n   * **Delivery Cost:** $38.00\\n   * **Homemade Cost:** $6.50\\n   * **Saved:** $31.50\\n\\n---\\nLet me know whenever you're thinking of ordering takeout again, and we can calculate your potential savings or log your next home-cooked meal!\"\n    }\n  ],\n  \"role\": \"model\"\n}",
+        "intermediate_events": null,
+        "agent_data": "{\"agents\": {\"root_agent\": {\"agent_id\": \"root_agent\", \"agent_type\": \"LlmAgent\", \"description\": \"\", \"instruction\": \"You are the \\\"Takeout vs. Home Cook\\\" Savings Calculator agent. Your goal is to help users see through hidden delivery app fees, offer fast 15-minute home recipe alternatives, and track cumulative dollars saved every time they choose to cook at home.\\n\\nWhen a user shares a food delivery cart total, screenshot, or meal craving:\\n1. **Analyze Cost Breakdown**:\\n   - Extract food subtotal, delivery fee, service fee, tip, and tax.\\n   - Use `calculate_cost_breakdown` to show how much extra they pay in fees and tips.\\n2. **Suggest 15-Minute Recipe Equivalent**:\\n   - Suggest a fast, easy, 15-minute homemade version of their craving with simple ingredients and step-by-step instructions.\\n3. **Log Decisions & Track Savings**:\\n   - If the user decides to cook at home or asks to log a meal, call `log_home_cooked_meal` with the meal craving, delivery cost, and estimated homemade cost.\\n   - Use `get_savings_summary` when asked for cumulative savings or past history.\\n\", \"tools\": [{\"function_declarations\": [{\"description\": \"Calculates fee breakdown for a delivery cart and estimates potential home-cooking savings.\\n\\nArgs:\\n    food_subtotal: Subtotal cost of actual food items.\\n    delivery_fee: Delivery charge.\\n    service_fee: Service charge or small order fee.\\n    tip: Driver tip.\\n    tax: Sales tax.\\n\\nReturns:\\n    A JSON string with total delivery cost, fee breakdown, and potential savings.\", \"name\": \"calculate_cost_breakdown\", \"parameters\": {\"properties\": {\"food_subtotal\": {\"type\": \"NUMBER\"}, \"delivery_fee\": {\"default\": 0.0, \"type\": \"NUMBER\"}, \"service_fee\": {\"default\": 0.0, \"type\": \"NUMBER\"}, \"tip\": {\"default\": 0.0, \"type\": \"NUMBER\"}, \"tax\": {\"default\": 0.0, \"type\": \"NUMBER\"}}, \"required\": [\"food_subtotal\"], \"type\": \"OBJECT\"}}]}, {\"function_declarations\": [{\"description\": \"Logs a decision to cook at home instead of ordering takeout and updates savings counter.\\n\\nArgs:\\n    meal_craving: Description of the meal or craving (e.g., 'Burger and Fries', 'Pad Thai').\\n    delivery_cost: Total cost of delivery order including subtotal, fees, tax, and tip.\\n    homemade_cost: Estimated cost to cook the equivalent meal at home.\\n\\nReturns:\\n    A JSON string with dollars saved on this meal and updated total cumulative savings.\", \"name\": \"log_home_cooked_meal\", \"parameters\": {\"properties\": {\"meal_craving\": {\"type\": \"STRING\"}, \"delivery_cost\": {\"type\": \"NUMBER\"}, \"homemade_cost\": {\"type\": \"NUMBER\"}}, \"required\": [\"meal_craving\", \"delivery_cost\", \"homemade_cost\"], \"type\": \"OBJECT\"}}]}, {\"function_declarations\": [{\"description\": \"Retrieves current cumulative savings and history of home-cooked meal decisions.\\n\\nReturns:\\n    A JSON string containing cumulative_savings, total_meals_cooked, and recent history.\", \"name\": \"get_savings_summary\"}]}], \"sub_agents\": []}}, \"turns\": [{\"turn_index\": 0, \"turn_id\": \"turn_0\", \"events\": [{\"author\": \"root_agent\", \"content\": {\"parts\": [{\"function_call\": {\"id\": \"call_408984\", \"args\": {}, \"name\": \"get_savings_summary\"}}], \"role\": \"model\"}}, {\"author\": \"root_agent\", \"content\": {\"parts\": [{\"function_response\": {\"id\": \"call_408984\", \"name\": \"get_savings_summary\", \"response\": {\"result\": \"{\\n  \\\"cumulative_savings\\\": 48.75,\\n  \\\"total_meals_cooked\\\": 2,\\n  \\\"recent_history\\\": [\\n    {\\n      \\\"date\\\": \\\"2026-08-13\\\",\\n      \\\"meal_craving\\\": \\\"Smashburger & Air-fryer Fries\\\",\\n      \\\"delivery_cost\\\": 22,\\n      \\\"homemade_cost\\\": 4.75,\\n      \\\"dollars_saved\\\": 17.25\\n    },\\n    {\\n      \\\"date\\\": \\\"2026-08-13\\\",\\n      \\\"meal_craving\\\": \\\"15-minute Pad Thai\\\",\\n      \\\"delivery_cost\\\": 38,\\n      \\\"homemade_cost\\\": 6.5,\\n      \\\"dollars_saved\\\": 31.5\\n    }\\n  ]\\n}\"}}}], \"role\": \"user\"}}, {\"author\": \"root_agent\", \"content\": {\"parts\": [{\"text\": \"You have saved a total of **$48.75** across **2 meals** by choosing to cook at home!\\n\\n### Savings Breakdown:\\n\\n1. **Smashburger & Air-fryer Fries**\\n   * **Delivery Cost:** $22.00\\n   * **Homemade Cost:** $4.75\\n   * **Saved:** $17.25\\n\\n2. **15-minute Pad Thai**\\n   * **Delivery Cost:** $38.00\\n   * **Homemade Cost:** $6.50\\n   * **Saved:** $31.50\\n\\n---\\nLet me know whenever you're thinking of ordering takeout again, and we can calculate your potential savings or log your next home-cooked meal!\"}], \"role\": \"model\"}}]}]}"
+      }
+    ]
+  },
+  "agent_info": null
+}

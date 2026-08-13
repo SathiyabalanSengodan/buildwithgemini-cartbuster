@@ -1,0 +1,31 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "cart_breakdown_and_recipe",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {"text": "I have a $38 delivery cart for Pad Thai: $22 food subtotal, $4.99 delivery fee, $4.00 service fee, $4.01 tip and tax. How much am I paying in fees, and what is a 15-minute home recipe equivalent?"}
+        ]
+      }
+    },
+    {
+      "eval_case_id": "log_home_cooked_meal",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {"text": "I decided to cook 15-minute Pad Thai at home! Log this meal with delivery cost $38.00 and homemade cost $6.50."}
+        ]
+      }
+    },
+    {
+      "eval_case_id": "check_savings_summary",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {"text": "How much money have I saved in total so far by cooking at home?"}
+        ]
+      }
+    }
+  ]
+}
